@@ -1,0 +1,27 @@
+import tkinter as tk
+
+# Function to display a single value in a pop-up
+def show_value(value):
+    # Create a pop-up window
+    value_window = tk.Toplevel(root)
+    value_window.title("Value Display")
+    label = tk.Label(value_window, text=f"The value is: {value}", font=("Arial", 14))
+    label.pack(pady=20, padx=20)
+    # Close the pop-up after 5 seconds
+    value_window.after(5000, value_window.destroy)
+
+# Main GUI window
+root = tk.Tk()
+root.title("Main Window")
+root.geometry("300x150")
+
+# Example variable to display
+a = "subhash"
+
+# Button to trigger the pop-up
+btn_show_value = tk.Button(root, text="Show A", command=lambda: show_value(a), font=("Arial", 12))
+btn_show_value.pack(pady=20)
+
+# Run the GUI loop
+root.mainloop()
+
